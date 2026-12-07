@@ -18,9 +18,10 @@ pwsh ./install.ps1      # 从 npm 全局目录复制官方包 -> 生成快照 ->
 - `/` 命令补全：24 条内置斜杠命令的描述
 - 各类选择器与对话框：模型选择、会话恢复、会话树、思考等级、登录/登出、项目信任、配置资源、分支摘要、外部编辑器
 - `/hotkeys` 键位表、状态栏提示、错误与状态消息
+- CLI 帮助：`pi --help` 与 `install / remove / config / update / list / auth / mcp --help` 的全部说明（选项、示例、环境变量、内置工具名）
 - CLI 参数错误、鉴权提示
 
-规模：**480 处字面量 + 181 处片段替换**，共 44 个文件。
+规模：**480 处字面量 + 198 处片段替换**（含 8 段整块帮助模板），共 46 个文件。
 
 保持英文（有意不译）：
 
@@ -28,7 +29,7 @@ pwsh ./install.ps1      # 从 npm 全局目录复制官方包 -> 生成快照 ->
 - 模型名、服务商名、主题名、协议名、命令名、路径
 - `/bug` 报障流程里的按钮标签——`bug-report.js` 用标签原文做分支判断（`delivery === "Upload Report"`），翻译会改坏逻辑，整个文件排除在补丁外
 - LaTeX 命令表（pi-tui `latex.js`）、主题 JSON schema 说明、调试输出
-- `pi --help` 的用法说明（模板拼接量大，留作后续）
+- `--help` 里的示例命令本身（`pi install npm:@foo/bar` 这类），只译了示例的注释与说明
 
 ## 原理
 
@@ -48,9 +49,13 @@ bundle 里唯一的真实差别是 `enableCompileCache()`（启动加速）；�
 | `tools/snapshot.mjs` | 把待改的 `.js` 原文件快照到 `orig/`，保证补丁可重复执行 |
 | `tools/apply-zh.mjs` | 打补丁主脚本：还原基线 → 字面量替换 → 片段替换 → 语法校验 |
 | `tools/check-risky.mjs` | 独立体检：找出「同时参与 `===`/`!==`/`case` 比较」的文案 |
+| `tools/help-lines.mjs` | `--help` 专用：`dump` 把各命令帮助的源模板按行导出到 `help/en/`，`build` 用 `help/zh/` 逐行对照生成 `fragments-help.json` |
+| `tools/check-help.mjs` | 逐个跑 8 个 `--help`，断言中文出现、关键英文消失 |
 | `dict/*.json` | 英中词典（全局精确匹配） |
 | `scoped/*.json` | 按文件生效的词典（如 `Yes`/`No` 只在图片选择器里翻译） |
 | `fragments.json` | 原文片段替换（模板拼接、markdown 表格行、标签前缀） |
+| `help/en`, `help/zh` | 帮助文本的英中逐行对照（行数必须严格相等，写 `@@KEEP@@` 表示保留原行） |
+| `fragments-help.json` | 由 `help-lines.mjs build` 生成的帮助整块替换片段 |
 | `pty-test/check.mjs` | 真实 ConPTY 里逐屏截图 + 断言（中文出现、关键英文消失） |
 
 ### 安全机制
@@ -66,6 +71,9 @@ bundle 里唯一的真实差别是 `enableCompileCache()`（启动加速）；�
 node tools/snapshot.mjs       # 只在换版本后需要跑一次
 node tools/apply-zh.mjs       # 改完 dict/ 或 fragments.json 后重跑
 node tools/extract.mjs        # 换版本后重新出待译清单
+node tools/help-lines.mjs dump    # 重新导出 --help 原文到 help/en/
+node tools/help-lines.mjs build   # 按 help/zh/ 生成 fragments-help.json
+node tools/check-help.mjs         # 8 个 --help 的中英文断言
 cd pty-test; node check.mjs   # 真实终端验收
 ```
 
@@ -79,7 +87,8 @@ cd pty-test; node check.mjs   # 真实终端验收
    - `unusedDict` 非空 → 词典条目在新版本里消失了，可删可留
    - `rejectedRisky` 非空 → 新版把某句文案拿去做比较了，需要改走 `scoped`
 3. `node tools/extract.mjs`，对照 `ui-preview.txt` 补译新增文案
-4. `pty-test/check.mjs` 必须全绿
+4. `node tools/help-lines.mjs dump`：看 `help/en/*.txt` 有没有多行；多了就同步 `help/zh/*.txt`（行数不等构建会直接失败，不会静默错位），再 `build`
+5. `pty-test/check.mjs` 与 `tools/check-help.mjs` 必须全绿
 
 ## 目录
 
@@ -89,6 +98,8 @@ orig/         待改文件的原文快照，补丁的可重复来源            
 dict/         全局词典
 scoped/       按文件生效的词典
 fragments.json 片段补丁
+fragments-help.json  --help 整块替换片段（由 help/zh 生成）
+help/en, help/zh     帮助文本逐行对照
 tools/        扫描 / 提取 / 快照 / 打补丁 / 体检
 pty-test/     真终端验收脚本
 ```

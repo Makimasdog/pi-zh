@@ -1,0 +1,198 @@
+${chalk.bold(APP_NAME)} - 支持 read、bash、edit、write 工具的 AI 编码助手
+
+${chalk.bold("用法：")}
+  ${APP_NAME} [options] [--] [@files...] [messages...]
+
+${chalk.bold("命令：")}
+  ${APP_NAME} install <source> [-l]     安装扩展来源并写入设置
+  ${APP_NAME} remove <source> [-l]      从设置中移除扩展来源
+  ${APP_NAME} uninstall <source> [-l]   remove 的别名
+  ${APP_NAME} update [source|self|pi]   更新 pi、扩展或模型目录
+  ${APP_NAME} list                      列出设置里已安装的扩展
+  ${APP_NAME} config [-l]               打开 TUI 启用/禁用包资源（Tab 切换作用域）
+  ${APP_NAME} auth <command>            登录或登出、打印凭据，或检查服务商就绪状态
+  ${APP_NAME} mcp <command>             管理 MCP 服务器
+  ${APP_NAME} <command> --help          查看 install/remove/uninstall/update/list/config/auth/mcp 的帮助
+
+${chalk.bold("选项：")}
+  --provider <name>              配合 --model 搜索的服务商（需同时给 --model）
+  --model <pattern>              模型模式或 ID（支持 "provider/id" 与可选的 ":<thinking>"）
+  --api-key <key>                API Key（默认读环境变量）
+  --system-prompt <text>         系统提示（默认用编码助手提示）
+  --append-system-prompt <text>  往系统提示追加文本或文件内容（可重复使用）
+  --mode <mode>                  输出模式：text（默认）、json 或 rpc
+  --print, -p                    非交互模式：处理提示后退出
+  --continue, -c                 继续当前目录最近的一个会话
+  --resume, -r                   选择要恢复的会话
+  --session <path|id>            按文件路径或完整/部分 ID 打开会话
+  --session-id <id>              用当前目录里该 ID 的会话，不存在则新建
+  --fork <path|id>               按路径或完整/部分 ID 把会话派生到当前目录
+  --session-dir <dir>            会话存储与查找目录（覆盖 ${ENV_SESSION_DIR} 和 sessionDir 设置）
+  --agent-dir <dir>              设置、鉴权与资源的配置目录（覆盖 ${ENV_AGENT_DIR}）
+  --no-session                   不保存会话（临时会话）
+  --name, -n <name>              设置会话显示名称
+  --models <patterns>            Ctrl+P 轮换用的模型模式，逗号分隔
+                                 支持通配符（anthropic/*、*sonnet*）与模糊匹配
+  --no-tools, -nt                默认禁用所有工具（内置与扩展）
+  --no-builtin-tools, -nbt       默认禁用内置工具，保留扩展/自定义工具
+  --tools, -t <tools>            启用的工具白名单：名称或模式（*），逗号分隔
+                                 除条目以 mcp__ 开头外，MCP 工具保持启用
+                                 只有 +name/-name 条目会在默认值上增删
+  --exclude-tools, -xt <tools>   禁用的工具黑名单：名称或模式（*），逗号分隔
+                                 对所有工具生效，包含 MCP 工具
+  --thinking <level>             设置思考等级：off、minimal、low、medium、high、xhigh、max
+  --extension, -e <path>         加载扩展文件或 builtin:<name>（可重复）
+  --no-extensions, -ne           禁用扩展发现与内置扩展（显式的 -e 路径仍有效）
+  --no-mcp                       禁用内置 MCP 支持：不连接服务器、不提供 MCP 工具
+  --skill <path>                 加载技能文件或目录（可重复）
+  --no-skills, -ns               禁用技能发现与加载
+  --prompt-template <path>       加载提示模板文件或目录（可重复）
+  --no-prompt-templates, -np     禁用提示模板发现与加载
+  --theme <path>                 加载主题文件或目录（可重复）
+  --use-theme <name[/name]>      设置本次运行的初始交互主题
+  --no-themes                    禁用主题发现与加载
+  --no-context-files, -nc        禁用 AGENTS.md 与 CLAUDE.md 的发现与加载
+  --export <file> [output]       把会话文件导出成 HTML 后退出
+  --list-models [search]         列出可用模型（可带模糊搜索）
+  --verbose                      强制详细启动输出（覆盖 quietStartup 设置）
+  --tui-mode <mode>              TUI 模式：fullscreen（默认）或 regular
+  --approve, -a                  本次运行信任项目本地文件
+  --no-approve, -na              本次运行忽略项目本地文件
+  --offline                      禁用启动时的网络操作（等同 PI_OFFLINE=1）
+  --                             结束选项解析；其余参数按消息/文件处理
+  --help, -h                     显示本帮助
+  --version, -v                  显示版本号
+
+扩展可以注册额外的参数（例如 plan-mode 扩展的 --plan）。${extensionFlagsText}
+
+${chalk.bold("示例：")}
+  # 为外部客户端打印服务商 API Key
+  ${APP_NAME} auth print-api-key --provider openai
+
+  # 为外部客户端打印 OAuth bearer token（过期会自动刷新）
+  ${APP_NAME} auth print-bearer-token --provider openai-codex
+
+  # 交互模式
+  ${APP_NAME}
+
+  # 交互模式，并带上初始提示
+  ${APP_NAME} "List all .ts files in src/"
+
+  # 在初始消息里附带文件
+  ${APP_NAME} @prompt.md @image.png "What color is the sky?"
+
+  # 非交互模式（处理完即退出）
+  ${APP_NAME} -p "List all .ts files in src/"
+
+  # 以短横线开头的提示
+  ${APP_NAME} -p -- "- Summarize these points"
+
+  # 多条消息（交互）
+  ${APP_NAME} "Read package.json" "What dependencies do we have?"
+
+  # 继续上一个会话
+  ${APP_NAME} --continue "What did we discuss?"
+
+  # 启动一个命名会话
+  ${APP_NAME} --name "Refactor auth module"
+
+  # 换一个模型
+  ${APP_NAME} --provider openai --model gpt-4o-mini "Help me refactor this code"
+
+  # 模型自带服务商前缀（无需 --provider）
+  ${APP_NAME} --model openai/gpt-4o "Help me refactor this code"
+
+  # 模型配思考等级简写
+  ${APP_NAME} --model sonnet:high "Solve this complex problem"
+
+  # 把模型轮换限定到指定模型
+  ${APP_NAME} --models claude-sonnet,claude-haiku,gpt-4o
+
+  # 用通配符限定到某个服务商
+  ${APP_NAME} --models "github-copilot/*"
+
+  # 轮换模型时固定思考等级
+  ${APP_NAME} --models sonnet:high,haiku:low
+
+  # 以指定思考等级启动
+  ${APP_NAME} --thinking high "Solve this complex problem"
+
+  # 只读模式（无法改动文件）
+  ${APP_NAME} --tools read,grep,find,ls -p "Review the code in src/"
+
+  # 把 codemode 加到默认工具里
+  ${APP_NAME} --tools +codemode
+
+  # codemode 只开放某个 MCP 服务器的工具
+  ${APP_NAME} --tools read,bash,codemode,'mcp__radius__*'
+
+  # 禁用一个工具，其余保持可用
+  ${APP_NAME} --exclude-tools ask_question
+
+  # 把会话文件导出成 HTML
+  ${APP_NAME} --export ~/${CONFIG_DIR_NAME}/agent/sessions/--path--/session.jsonl
+  ${APP_NAME} --export session.jsonl output.html
+
+${chalk.bold("环境变量：")}
+  ANTHROPIC_AUTH_TOKEN             - Anthropic bearer 鉴权令牌
+  ANTHROPIC_API_KEY                - Anthropic Claude API Key
+  ANTHROPIC_OAUTH_TOKEN            - Anthropic OAuth 令牌（API Key 的替代）
+  ANT_LING_API_KEY                 - Ant Ling API Key
+  OPENAI_API_KEY                   - OpenAI GPT API Key
+  AZURE_OPENAI_API_KEY             - Azure OpenAI API Key
+  AZURE_OPENAI_BASE_URL            - Azure OpenAI/认知服务基础地址（如 https://{resource}.openai.azure.com）
+  AZURE_OPENAI_RESOURCE_NAME       - Azure OpenAI 资源名（基础地址的替代）
+  AZURE_OPENAI_API_VERSION         - Azure OpenAI API 版本（默认 v1）
+  AZURE_OPENAI_DEPLOYMENT_NAME_MAP - Azure OpenAI 模型=部署 映射（逗号分隔）
+  DEEPSEEK_API_KEY                 - DeepSeek API Key
+  NVIDIA_API_KEY                   - NVIDIA NIM API Key
+  GEMINI_API_KEY                   - Google Gemini API Key
+  GROQ_API_KEY                     - Groq API Key
+  CEREBRAS_API_KEY                 - Cerebras API Key
+  XAI_API_KEY                      - xAI Grok API Key
+  FIREWORKS_API_KEY                - Fireworks API Key
+  TOGETHER_API_KEY                 - Together AI API Key
+  BASETEN_API_KEY                  - Baseten API Key
+  OPENROUTER_API_KEY               - OpenRouter API Key
+  AI_GATEWAY_API_KEY               - Vercel AI Gateway API Key
+  ZAI_API_KEY                      - ZAI Coding Plan API Key（国际区）
+  ZAI_CODING_CN_API_KEY            - ZAI Coding Plan API Key（中国区）
+  MISTRAL_API_KEY                  - Mistral API Key
+  MINIMAX_API_KEY                  - MiniMax API Key
+  MOONSHOT_API_KEY                 - Moonshot AI API Key
+  OPENCODE_API_KEY                 - OpenCode Zen/OpenCode Go API Key
+  KIMI_API_KEY                     - Kimi For Coding API Key
+  META_API_KEY                     - Meta Model API Key
+  CLOUDFLARE_API_KEY               - Cloudflare API 令牌（Workers AI 与 AI Gateway）
+  CLOUDFLARE_ACCOUNT_ID            - Cloudflare 账户 id（两者都必需）
+  CLOUDFLARE_GATEWAY_ID            - Cloudflare AI Gateway slug（AI Gateway 必需）
+  QWEN_TOKEN_PLAN_TEAM_API_KEY     - 通义 Token Plan 团队版 API Key（国际区）
+  QWEN_TOKEN_PLAN_TEAM_CN_API_KEY  - 通义 Token Plan 团队版 API Key（中国区）
+  QWEN_TOKEN_PLAN_INDIVIDUAL_API_KEY - 通义 Token Plan 个人版 API Key（国际区）
+  QWEN_TOKEN_PLAN_INDIVIDUAL_CN_API_KEY - 通义 Token Plan 个人版 API Key（中国区）
+  XIAOMI_API_KEY                   - 小米 MiMo API Key（api.xiaomimimo.com 计费）
+  XIAOMI_TOKEN_PLAN_CN_API_KEY     - 小米 MiMo Token Plan API Key（中国区）
+  XIAOMI_TOKEN_PLAN_AMS_API_KEY    - 小米 MiMo Token Plan API Key（阿姆斯特丹区）
+  XIAOMI_TOKEN_PLAN_SGP_API_KEY    - 小米 MiMo Token Plan API Key（新加坡区）
+  AWS_PROFILE                      - Amazon Bedrock 使用的 AWS profile
+  AWS_ACCESS_KEY_ID                - Amazon Bedrock 的 AWS access key
+  AWS_SECRET_ACCESS_KEY            - Amazon Bedrock 的 AWS secret key
+  AWS_BEARER_TOKEN_BEDROCK         - Bedrock API Key（bearer 令牌）
+  AWS_REGION                       - Amazon Bedrock 的 AWS 区域（如 us-east-1）
+  ${ENV_AGENT_DIR.padEnd(32)} - 配置目录（默认 ~/${CONFIG_DIR_NAME}/agent，可被 --agent-dir 覆盖）
+  ${ENV_SESSION_DIR.padEnd(32)} - 会话存储目录（可被 --session-dir 覆盖）
+  PI_PACKAGE_DIR                   - 覆盖包目录（用于 Nix/Guix store 路径）
+  PI_OFFLINE                       - 设为 1/true/yes 时禁用启动阶段的网络操作
+  PI_SELF_UPDATE_COMMAND           - pi update 更新自身时执行的命令（{packageName}、{version}、{installSpec}）
+  PI_SHARE_VIEWER_URL              - /share 命令的基础地址（默认 https://pi.dev/session/）
+
+${chalk.bold("内置工具名：")}
+  read       - 读取文件内容
+  bash       - 执行 bash 命令
+  powershell - 在 Windows 上执行 PowerShell 命令
+  edit       - 按查找替换编辑文件
+  write      - 写文件（创建/覆盖）
+  grep       - 搜索文件内容（只读，默认关闭）
+  find       - 按 glob 模式找文件（只读，默认关闭）
+  ls         - 列出目录内容（只读，默认关闭）
+

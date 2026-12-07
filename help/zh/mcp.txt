@@ -1,0 +1,43 @@
+${chalk.bold("用法：")}
+  ${APP_NAME} mcp add <server> [options] -- <command> [args...]
+  ${APP_NAME} mcp add <server> [options] --url <url>
+  ${APP_NAME} mcp remove <server> [-l]
+  ${APP_NAME} mcp list [--json]
+  ${APP_NAME} mcp login <server> [-l] [--timeout <seconds>]
+  ${APP_NAME} mcp logout <server> [-l]
+
+配置、检查 MCP 服务器并登录 OAuth 服务器，无需启动会话。
+读取 ~/${CONFIG_DIR_NAME}/agent/mcp.json；在受信任的项目里还会读 ${CONFIG_DIR_NAME}/mcp.json。
+
+命令：
+  add <server>            在 mcp.json 里新增或替换服务器
+  remove <server>         从 mcp.json 里移除服务器
+  list                    显示状态、工具与错误（失败时退出码 1）
+  login <server>          通过浏览器登录
+  logout <server>         删除已存的 OAuth 凭据
+
+add、remove、login、logout 的选项：
+  -l, --local             使用当前项目里的 ${CONFIG_DIR_NAME}/mcp.json，而不是全局文件
+
+add 的选项：
+  --url <url>             Streamable HTTP 服务器地址（代替命令）
+  --env <KEY=VALUE>       stdio 服务器的环境变量（可重复）
+  --cwd <dir>             stdio 服务器的工作目录
+  --header <KEY=VALUE>    HTTP 头（可重复）
+  --bearer-token-env-var <NAME>
+                          发送 "Authorization: Bearer \${NAME}"
+  --oauth-client-id <id>  预注册的 OAuth 客户端 id
+  --oauth-client-secret <secret>
+                          OAuth 客户端密钥（可以是 \${NAME} 或 !command）
+  --oauth-callback-port <port>
+                          固定的 OAuth 回调端口
+  --oauth-client-name <name>
+                          向 OAuth 服务器注册时使用的客户端名称
+  --oauth-client-registration <mode>
+                          auto（默认）、cimd 或 dcr
+  --exposure <mode>       codemode（默认）、deferred、direct 或 hidden
+  --description <text>    服务器的用途说明，会出现在系统提示里
+
+其他选项：
+  --json                  以 JSON 输出列表
+  --timeout <seconds>     整个登录流程的时限（默认 300 秒）

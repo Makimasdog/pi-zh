@@ -1,0 +1,30 @@
+用法：
+  pi auth login <provider> [--api-key] [--no-browser]
+  pi auth logout <provider>
+  pi auth print-api-key [--provider <provider>] [--model <model>]
+  pi auth print-bearer-token [--provider <provider>] [--model <model>] [--min-expiry <duration>]
+  pi auth check [--provider <provider>] [--model <model>] [--json] [--credentials] [--no-refresh]
+
+登录或登出模型服务商、为外部客户端打印凭据，或检查服务商是否就绪。
+凭据保存在 ~/.pi/agent/auth.json。
+
+命令：
+  login <provider>        在浏览器里用账号登录，或保存一个 API Key，然后退出
+  logout <provider>       删除已存凭据；环境变量与 models.json 不受影响
+  print-api-key           打印解析出的 API Key
+  print-bearer-token      打印解析出的 OAuth bearer token（过期会自动刷新）
+  check                   打印 ready / not_ready / invalid，退出码为 0 / 1 / 2
+
+print-api-key、print-bearer-token 与 check 的选项（至少需要一项）：
+  --provider <provider>   按服务商解析凭据
+  --model <model>         按模型解析凭据
+
+login 的选项：
+  --api-key               保存 API Key，而不是用账号登录
+  --no-browser            不打开浏览器；改用其他登录方式，例如设备码
+
+其他选项：
+  --min-expiry <duration> print-bearer-token 要求的最小剩余有效期，例如 30m 或 1h
+  --json                  以 JSON 输出 check 结果
+  --credentials           让 check 一并输出凭据，或把凭据包含进 JSON
+  --no-refresh            check 时不刷新已过期的 OAuth 凭据

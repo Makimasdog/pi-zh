@@ -1,0 +1,12 @@
+${chalk.bold("用法：")}
+  ${CONFIG_COMMAND_USAGE}
+
+打开资源管理 TUI，用于启用或禁用包资源。
+不加 -l 时从全局设置启动（~/${CONFIG_DIR_NAME}/agent/settings.json）。
+在 TUI 里按 Tab 可在全局与项目本地模式之间切换。
+
+选项：
+  -l, --local       编辑项目覆盖项（${CONFIG_DIR_NAME}/settings.json）
+  -a, --approve     配合 -l 时为该命令信任项目本地文件
+  -na, --no-approve 配合 -l 时为该命令忽略项目本地文件
+

@@ -1,0 +1,9 @@
+${chalk.bold("用法：")}
+  ${getPackageCommandUsage("list")}
+
+列出用户设置和项目设置里已安装的包。
+
+选项：
+  -a, --approve      为本条命令信任项目本地文件
+  -na, --no-approve  为本条命令忽略项目本地文件
+

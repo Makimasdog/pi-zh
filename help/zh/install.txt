@@ -1,0 +1,18 @@
+${chalk.bold("用法：")}
+  ${getPackageCommandUsage("install")}
+
+安装一个包，并写进设置。
+
+选项：
+  -l, --local       安装到项目本地（${CONFIG_DIR_NAME}/settings.json）
+  -a, --approve     为本条命令信任项目本地文件
+  -na, --no-approve 为本条命令忽略项目本地文件
+
+示例：
+  ${APP_NAME} install npm:@foo/bar
+  ${APP_NAME} install git:github.com/user/repo
+  ${APP_NAME} install git:git@github.com:user/repo
+  ${APP_NAME} install https://github.com/user/repo
+  ${APP_NAME} install ssh://git@github.com/user/repo
+  ${APP_NAME} install ./local/path
+

@@ -14,6 +14,8 @@ const ROOTS = [
 	"dist/cli",
 	"dist/main.js",
 	"dist/config.js",
+	"dist/package-manager-cli.js",
+	"dist/extensions/mcp/cli.js",
 	"dist/core/slash-commands.js",
 	"dist/core/keybindings.js",
 	"node_modules/@earendil-works/pi-tui/dist/components",
@@ -79,7 +81,10 @@ if (existsSync("scoped")) {
 	}
 }
 
-const fragments = existsSync("fragments.json") ? JSON.parse(readFileSync("fragments.json", "utf8")) : [];
+const fragments = [];
+for (const f of ["fragments.json", "fragments-help.json"]) {
+	if (existsSync(f)) fragments.push(...JSON.parse(readFileSync(f, "utf8")));
+}
 
 // ---- 读原始文件 ----
 const sources = new Map();
@@ -143,7 +148,9 @@ for (const [rel, source] of sources) {
 
 	// 片段补丁（模板拼接、无插值的局部替换）
 	for (const frag of fragments) {
-		if (frag.file && norm(frag.file) !== rel) continue;
+		// 片段里的 file 可能带 package/ 前缀（help-lines 生成），统一按包内相对路径比较
+		const fragFile = frag.file ? norm(frag.file).replace(/^package\//, "") : null;
+		if (fragFile && fragFile !== rel) continue;
 		if (!code.includes(frag.find)) {
 			if (frag.optional) continue;
 			report.missingFragments.push({ file: rel, find: frag.find });

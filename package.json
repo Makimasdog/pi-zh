@@ -10,6 +10,9 @@
     "apply": "node tools/apply-zh.mjs",
     "risky": "node tools/check-risky.mjs",
     "templates": "node tools/list-templates.mjs",
-    "check": "node pty-test/check.mjs"
+    "help:dump": "node tools/help-lines.mjs dump",
+    "help:build": "node tools/help-lines.mjs build",
+    "check": "node pty-test/check.mjs",
+    "check:help": "node tools/check-help.mjs"
   }
 }

@@ -1,0 +1,15 @@
+${chalk.bold("用法：")}
+  ${getPackageCommandUsage("remove")}
+
+从设置中移除一个包及其来源。
+别名：${APP_NAME} uninstall <source> [-l]
+
+选项：
+  -l, --local       从项目设置中移除（${CONFIG_DIR_NAME}/settings.json）
+  -a, --approve     为本条命令信任项目本地文件
+  -na, --no-approve 为本条命令忽略项目本地文件
+
+示例：
+  ${APP_NAME} remove npm:@foo/bar
+  ${APP_NAME} uninstall npm:@foo/bar
+

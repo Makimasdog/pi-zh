@@ -1,0 +1,22 @@
+${chalk.bold("用法：")}
+  ${getPackageCommandUsage("update")}
+
+更新 pi、已安装的包或模型目录。
+
+选项：
+  --self                  只更新 pi（未指定目标时的默认值）
+  --extensions            只更新已安装的包
+  --models                只刷新模型目录
+  --all                   更新 pi 和已安装的包
+  --extension <source>    只更新指定的一个包
+  -a, --approve           为本条命令信任项目本地文件
+  -na, --no-approve       为本条命令忽略项目本地文件
+  --force                 即使当前已是最新也重新安装 pi
+
+简写：
+  ${APP_NAME} update                只更新 pi
+  ${APP_NAME} update --all          更新 pi 和所有扩展
+  ${APP_NAME} update --models       只刷新模型目录
+  ${APP_NAME} update <source>       更新一个包
+  ${APP_NAME} update pi             只更新 pi（self 是 pi 的别名）
+

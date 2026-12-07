@@ -11,6 +11,8 @@ const ROOTS = [
 	"dist/cli",
 	"dist/main.js",
 	"dist/config.js",
+	"dist/package-manager-cli.js",
+	"dist/extensions/mcp/cli.js",
 	"dist/core/slash-commands.js",
 	"dist/core/keybindings.js",
 	"node_modules/@earendil-works/pi-tui/dist/components",
@@ -32,6 +34,13 @@ const EXCLUDES = [
 ];
 
 const norm = p => p.split(sep).join("/");
+
+// 防呆：package/ 已经是汉化产物时拒绝快照，否则 orig/ 会被中文污染，补丁再也还原不回去
+const CANARY = "package/dist/modes/interactive/components/settings-selector.js";
+if (existsSync(CANARY) && readFileSync(CANARY, "utf8").includes("自动压缩")) {
+	console.error("package/ 里已经是汉化产物，拒绝快照。先重新复制官方包：pwsh ./install.ps1");
+	process.exit(1);
+}
 
 function walk(dir, files = []) {
 	if (!existsSync(dir)) return files;
