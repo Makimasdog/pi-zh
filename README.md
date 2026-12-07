@@ -5,11 +5,19 @@
 ## 用法
 
 ```powershell
+git clone https://github.com/Makimasdog/pi-zh.git
+cd pi-zh
 pwsh ./install.ps1      # 从 npm 全局目录复制官方包 -> 生成快照 -> 打补丁
 .\pi-zh.cmd             # 启动中文版，参数与 pi 完全一致
 ```
 
+没有 pwsh 7 也能用 Windows PowerShell：`powershell -ExecutionPolicy Bypass -File ./install.ps1`（脚本是纯 ASCII，PS 5.1 不会因 cp936 解码报错）。
+
 `pi-zh.cmd` 把参数原样透传，例如 `pi-zh.cmd --continue`、`pi-zh.cmd -p "..."`。汉化版与官方版共用 `~/.pi` 的登录、会话与配置。
+
+前置条件：本机已用 `npm i -g @earendil-works/pi-coding-agent` 装过官方 pi（脚本从这里取包），以及有 `node` 在 PATH。
+
+`pty-test/check.mjs` 需要它自己的依赖，仓库未带 `node_modules`：`cd pty-test; npm i @lydell/node-pty`。
 
 ## 汉化范围
 
