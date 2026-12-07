@@ -15,6 +15,16 @@ pwsh ./install.ps1      # 从 npm 全局目录复制官方包 -> 生成快照 ->
 
 `pi-zh.cmd` 把参数原样透传，例如 `pi-zh.cmd --continue`、`pi-zh.cmd -p "..."`。汉化版与官方版共用 `~/.pi` 的登录、会话与配置。
 
+想在任意目录直接敲 `pi-zh`，装一个全局启动器（写一个 shim 到 PATH 目录，默认 `D:\Programs\bin`）：
+
+```powershell
+pwsh ./install.ps1 -SkipCopy -InstallLauncher
+# 或指定目录： pwsh ./install.ps1 -SkipCopy -InstallLauncher -LauncherDir "C:\some\bin"
+pi-zh --version
+```
+
+shim 只是转发到本仓库的 `package/dist/cli.js`，所以**别挪动这个仓库目录**。PATH 是终端启动时读取的，装完发现 `pi-zh` 还不认识就新开一个终端（这也是 `claude`/`codex` 那批 PATH 问题的同一个原因）。
+
 前置条件：本机已用 `npm i -g @earendil-works/pi-coding-agent` 装过官方 pi（脚本从这里取包），以及有 `node` 在 PATH。
 
 `pty-test/check.mjs` 需要它自己的依赖，仓库未带 `node_modules`：`cd pty-test; npm i @lydell/node-pty`。
