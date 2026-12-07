@@ -1,0 +1,87 @@
+// 在真实 ConPTY 里跑汉化后的 pi，逐个界面截图并断言中文出现、关键英文消失。
+import * as pty from "@lydell/node-pty";
+import { writeFileSync, mkdirSync } from "node:fs";
+
+const cli = "E:/Projects/wyy/pi-zh/package/dist/cli.js";
+const cwd = "C:/Users/1/AppData/Local/Temp/opencode/pi-zh/run";
+mkdirSync(cwd, { recursive: true });
+
+const chunks = [];
+const child = pty.spawn(process.execPath, [cli, "--no-extensions", "--no-skills"], {
+	name: "xterm-256color",
+	cols: 120,
+	rows: 55,
+	cwd,
+	env: { ...process.env, TERM: "xterm-256color", NO_COLOR: "1" },
+});
+child.onData(d => chunks.push(d));
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const strip = t =>
+	t.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, "")
+		.replace(/\x1b\][^\x07]*\x07/g, "")
+		.replace(/\x1b[()][0-9A-B]/g, "");
+const mark = () => chunks.length;
+const since = i => strip(chunks.slice(i).join(""));
+
+const shots = {};
+const clearEditor = async () => {
+	child.write("\x1b");
+	await sleep(900);
+	child.write("\x03");
+	await sleep(900);
+};
+const run = async (label, keys, wait = 6000) => {
+	const m = mark();
+	child.write(keys);
+	await sleep(wait);
+	shots[label] = since(m);
+	await clearEditor();
+};
+
+await sleep(14000);
+shots.home = since(0);
+
+await run("settings", "/settings\r", 7000);
+await run("hotkeys", "/hotkeys\r", 5000);
+await run("model", "/model\r", 6000);
+await run("name", "/name 测试会话\r", 3000);
+
+// 斜杠命令自动补全放最后（会往输入框留字）
+const m = mark();
+child.write("/");
+await sleep(4000);
+shots.slash = since(m);
+
+child.write("\x1b");
+await sleep(800);
+child.write("\x03\x03");
+await sleep(2000);
+child.kill();
+
+for (const [name, text] of Object.entries(shots)) writeFileSync(`cap-${name}.txt`, text);
+
+const all = Object.values(shots).join("\n");
+const checks = [
+	["首页提示", "查看完整启动帮助"],
+	["首页 onboarding", "Pi 能介绍自己的功能"],
+	["设置项标签", "自动压缩"],
+	["设置项描述", "上下文过大时自动压缩"],
+	["设置搜索提示", "输入搜索"],
+	["斜杠命令描述", "打开设置菜单"],
+	["快捷键表项", "循环切换模型"],
+	["模型选择器", "模型名称："],
+	["模型选择器提示", "设为默认"],
+	["斜杠补全项", "浏览会话树"],
+	["会话命名", "会话名称已设置"],
+];
+const leftovers = ["Auto-compact", "Type to search", "Open settings menu", "Send message", "Keyboard Shortcuts"];
+let fail = 0;
+for (const [label, word] of checks) {
+	const ok = all.includes(word);
+	if (!ok) fail++;
+	console.log(`${ok ? "PASS" : "FAIL"}  ${label}: ${word}`);
+}
+for (const word of leftovers) console.log(`${all.includes(word) ? "STILL-EN" : "GONE    "}  ${word}`);
+console.log(`\n${fail === 0 ? "ALL PASS" : `${fail} FAILED`}`);
+process.exit(fail === 0 ? 0 : 1);

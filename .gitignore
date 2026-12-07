@@ -1,0 +1,8 @@
+package/
+orig/
+pty-test/node_modules/
+ui-strings.json
+ui-preview.txt
+patch-report.json
+cap-*.txt
+*.log

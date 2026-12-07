@@ -1,0 +1,18 @@
+{
+  "dist/modes/interactive/components/show-images-selector.js": {
+    "Yes": "是",
+    "No": "否"
+  },
+  "dist/modes/interactive/components/login-dialog.js": {
+    "Login cancelled": "已取消登录"
+  },
+  "dist/cli/auth-terminal.js": {
+    "Login cancelled": "已取消登录"
+  },
+  "dist/modes/interactive/interactive-mode.js": {
+    "interrupt": "中断",
+    "clear/exit": "清空/退出",
+    "commands": "命令",
+    "more": "更多"
+  }
+}

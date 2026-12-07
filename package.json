@@ -1,0 +1,15 @@
+{
+  "name": "pi-zh",
+  "version": "1.8.0",
+  "private": true,
+  "description": "pi（@earendil-works/pi-coding-agent）TUI 简体中文汉化包",
+  "type": "module",
+  "scripts": {
+    "snapshot": "node tools/snapshot.mjs",
+    "extract": "node tools/extract.mjs",
+    "apply": "node tools/apply-zh.mjs",
+    "risky": "node tools/check-risky.mjs",
+    "templates": "node tools/list-templates.mjs",
+    "check": "node pty-test/check.mjs"
+  }
+}

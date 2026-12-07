@@ -1,0 +1,787 @@
+[
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "\" and loaded resources\" : \"\"}.",
+  "replace": "\"以及已加载的资源。\" : \"\"}"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "A bash command is already running. Press",
+  "replace": "已有 bash 命令在运行。按"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Press ",
+  "replace": "按 "
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " to show full startup help",
+  "replace": " 查看完整启动帮助"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "**Navigation**",
+  "replace": "**导航**"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "**Editing**",
+  "replace": "**编辑**"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "**Other**",
+  "replace": "**其他**"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "**Extensions**",
+  "replace": "**扩展**"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "| Key | Action |",
+  "replace": "| 按键 | 动作 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Move cursor / browse history |",
+  "replace": " 移动光标 / 浏览历史 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Move by word |",
+  "replace": " 按词移动 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Start of line |",
+  "replace": " 移到行首 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " End of line |",
+  "replace": " 移到行尾 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Jump forward to character |",
+  "replace": " 向前跳到字符 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Jump backward to character |",
+  "replace": " 向后跳到字符 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Scroll by page |",
+  "replace": " 按页滚动 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Send message |",
+  "replace": " 发送消息 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " New line",
+  "replace": " 换行"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Delete word backwards |",
+  "replace": " 向前删除一个词 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Delete word forwards |",
+  "replace": " 向后删除一个词 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Delete to start of line |",
+  "replace": " 删除到行首 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Delete to end of line |",
+  "replace": " 删除到行尾 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Paste the most-recently-deleted text |",
+  "replace": " 粘贴最近删除的文本 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Cycle through the deleted text after pasting |",
+  "replace": " 粘贴后轮换被删除的文本 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Undo |",
+  "replace": " 撤销 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Path completion / accept autocomplete |",
+  "replace": " 路径补全 / 接受自动补全 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Cancel autocomplete |",
+  "replace": " 取消自动补全 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Abort streaming or running bash command |",
+  "replace": " 中止流式输出或正在运行的 bash 命令 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Clear editor (first) / exit (second) |",
+  "replace": " 清空输入框（第一次）/ 退出（第二次） |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Exit (when editor is empty) |",
+  "replace": " 退出（输入框为空时） |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Suspend to background |",
+  "replace": " 挂起到后台 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Cycle thinking level |",
+  "replace": " 循环切换思考等级 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Cycle models |",
+  "replace": " 循环切换模型 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Open model selector |",
+  "replace": " 打开模型选择器 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Toggle tool output expansion |",
+  "replace": " 切换工具输出展开 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Toggle thinking block visibility |",
+  "replace": " 切换思考块可见性 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Edit message in external editor |",
+  "replace": " 在外部编辑器中编辑消息 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Copy selection or last assistant message |",
+  "replace": " 复制所选内容或上一条助手消息 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Queue follow-up message |",
+  "replace": " 排队追问消息 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Restore queued messages |",
+  "replace": " 恢复已排队的消息 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Paste files on macOS, images, or text from clipboard |",
+  "replace": " 粘贴文件（macOS）、图片或文本 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Slash commands |",
+  "replace": " 斜杠命令 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Run bash command (excluded from context) |",
+  "replace": " 运行 bash 命令（不进入上下文） |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " Run bash command |",
+  "replace": " 运行 bash 命令 |"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " (Ctrl+Enter on Windows Terminal)",
+  "replace": "（Windows Terminal 上为 Ctrl+Enter）"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Thinking blocks:",
+  "replace": "思考块："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Default thinking level:",
+  "replace": "默认思考等级："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Thinking level:",
+  "replace": "思考等级："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Default model:",
+  "replace": "默认模型："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Model scope:",
+  "replace": "模型范围："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "`Model: ",
+  "replace": "`模型： "
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Tool output:",
+  "replace": "工具输出："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Cache warming:",
+  "replace": "缓存预热："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "HTTP idle timeout:",
+  "replace": "HTTP 空闲超时："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "TUI mode:",
+  "replace": "TUI 模式："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Steering:",
+  "replace": "引导："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Follow-up:",
+  "replace": "追问："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Session name set:",
+  "replace": "会话名称已设置："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Session name:",
+  "replace": "会话名称："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Session name was normalized from",
+  "replace": "会话名称已由以下内容规范化："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Session exported to:",
+  "replace": "会话已导出到："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Session imported from:",
+  "replace": "会话已从以下位置导入："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Resumed session in",
+  "replace": "已恢复会话于"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Saved trust decision:",
+  "replace": "已保存信任决定："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Session compacted",
+  "replace": "会话已压缩"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Terminal:",
+  "replace": "终端："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Total lines:",
+  "replace": "总行数："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Debug output at",
+  "replace": "调试输出时间"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Bash command failed:",
+  "replace": "bash 命令失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "to cancel it first.",
+  "replace": "先取消它。"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "to interrupt)",
+  "replace": "中断)"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "to cycle)",
+  "replace": "切换)"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Replace current session with",
+  "replace": "用以下内容替换当前会话："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Select authentication method for",
+  "replace": "选择鉴权方式："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Sign in with",
+  "replace": "登录方式："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Saved API key for",
+  "replace": "已保存 API Key："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Failed to save API key for",
+  "replace": "保存 API Key 失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Credentials saved to",
+  "replace": "凭据已保存到"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Logged in to",
+  "replace": "已登录："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Logged out of",
+  "replace": "已登出："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Credentials removed for",
+  "replace": "已移除凭据："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Failed to login to",
+  "replace": "登录失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Could not read stored credentials:",
+  "replace": "无法读取已存凭据："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Logout failed:",
+  "replace": "登出失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Could not refresh model catalogs:",
+  "replace": "无法刷新模型目录："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Failed to export session:",
+  "replace": "导出会话失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Failed to import session:",
+  "replace": "导入会话失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "models.json error:",
+  "replace": "models.json 错误："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Reload failed:",
+  "replace": "重新加载失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Could not save project trust after reload:",
+  "replace": "重新加载后保存项目信任失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Failed to paste from clipboard:",
+  "replace": "从剪贴板粘贴失败："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Warning:",
+  "replace": "警告："
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Updated to v",
+  "replace": "已更新到 v"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Extension command '/",
+  "replace": "扩展命令 '/"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "' conflicts with built-in interactive command. Available as '/",
+  "replace": "' 与内置交互命令冲突。可通过 '/"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "' conflicts with built-in interactive command. Skipping in autocomplete.",
+  "replace": "' 与内置交互命令冲突，自动补全中已跳过。"
+ },
+ {
+  "file": "node_modules/@earendil-works/pi-tui/dist/components/settings-list.js",
+  "find": "Type to search · ",
+  "replace": "输入搜索 · "
+ },
+ {
+  "file": "node_modules/@earendil-works/pi-tui/dist/components/settings-list.js",
+  "find": " to change · ",
+  "replace": " 切换 · "
+ },
+ {
+  "file": "node_modules/@earendil-works/pi-tui/dist/components/settings-list.js",
+  "find": "} to cancel`",
+  "replace": "} 取消`"
+ },
+ {
+  "file": "dist/modes/interactive/components/settings-submenu.js",
+  "find": "Type to filter \\u00b7 ",
+  "replace": "输入过滤 \\u00b7 "
+ },
+ {
+  "file": "dist/modes/interactive/components/settings-submenu.js",
+  "find": " to select \\u00b7 ",
+  "replace": " 选择 \\u00b7 "
+ },
+ {
+  "file": "dist/modes/interactive/components/settings-submenu.js",
+  "find": " to go back",
+  "replace": " 返回"
+ },
+ {
+  "file": "dist/modes/interactive/components/model-selector.js",
+  "find": " to select · ",
+  "replace": " 选择 · "
+ },
+ {
+  "file": "dist/modes/interactive/components/model-selector.js",
+  "find": " to set as default · ",
+  "replace": " 设为默认 · "
+ },
+ {
+  "file": "dist/modes/interactive/components/model-selector.js",
+  "find": "Model Name:",
+  "replace": "模型名称："
+ },
+ {
+  "file": "dist/modes/interactive/components/model-selector.js",
+  "find": " to cancel",
+  "replace": " 取消"
+ },
+ {
+  "file": "dist/modes/interactive/components/thinking-selector.js",
+  "find": " to select · ",
+  "replace": " 选择 · "
+ },
+ {
+  "file": "dist/modes/interactive/components/thinking-selector.js",
+  "find": " to set as default · ",
+  "replace": " 设为默认 · "
+ },
+ {
+  "file": "dist/modes/interactive/components/thinking-selector.js",
+  "find": " to cancel",
+  "replace": " 取消"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "No named sessions found. Press",
+  "replace": "未找到已命名会话。按"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "No named sessions in current folder. Press",
+  "replace": "当前目录没有已命名会话。按"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "No sessions in current folder. Press",
+  "replace": "当前目录没有会话。按"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "to show all, or",
+  "replace": "显示全部，或"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "to show all.",
+  "replace": "显示全部。"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "to view all.",
+  "replace": "查看全部。"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "Delete session?",
+  "replace": "删除会话？"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": " to save · ",
+  "replace": " 保存 · "
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": " to cancel",
+  "replace": " 取消"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "Failed to delete:",
+  "replace": "删除失败："
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "Failed to load sessions:",
+  "replace": "加载会话失败："
+ },
+ {
+  "file": "dist/modes/interactive/components/scoped-models-selector.js",
+  "find": "Session-only.",
+  "replace": "仅本次会话。"
+ },
+ {
+  "file": "dist/modes/interactive/components/scoped-models-selector.js",
+  "find": "to save to settings.",
+  "replace": "保存到设置。"
+ },
+ {
+  "file": "dist/modes/interactive/components/bash-execution.js",
+  "find": "Running... (",
+  "replace": "运行中…（"
+ },
+ {
+  "file": "dist/modes/interactive/components/bash-execution.js",
+  "find": "to cancel)",
+  "replace": "取消）"
+ },
+ {
+  "file": "dist/modes/interactive/components/status-indicator.js",
+  "find": "to cancel)",
+  "replace": "取消）"
+ },
+ {
+  "file": "dist/modes/interactive/components/status-indicator.js",
+  "find": "Retrying (",
+  "replace": "重试中（"
+ },
+ {
+  "file": "dist/modes/interactive/components/status-indicator.js",
+  "find": "Compacting context...",
+  "replace": "正在压缩上下文…"
+ },
+ {
+  "file": "dist/modes/interactive/components/status-indicator.js",
+  "find": "Auto-compacting...",
+  "replace": "正在自动压缩…"
+ },
+ {
+  "file": "dist/modes/interactive/components/status-indicator.js",
+  "find": "Summarizing branch... (",
+  "replace": "正在生成分支摘要…（"
+ },
+ {
+  "file": "dist/modes/interactive/components/footer.js",
+  "find": "• thinking off",
+  "replace": "• 思考关闭"
+ },
+ {
+  "file": "dist/modes/interactive/components/login-dialog.js",
+  "find": "Login to",
+  "replace": "登录到"
+ },
+ {
+  "file": "dist/modes/interactive/components/login-dialog.js",
+  "find": "Enter code:",
+  "replace": "输入验证码："
+ },
+ {
+  "file": "dist/modes/interactive/components/first-time-setup.js",
+  "find": "Welcome to",
+  "replace": "欢迎使用"
+ },
+ {
+  "file": "dist/modes/interactive/components/first-time-setup.js",
+  "find": ", the minimal coding agent.",
+  "replace": "，极简编码智能体。"
+ },
+ {
+  "file": "dist/modes/interactive/tui-renderer.js",
+  "find": "↓ Jump to latest message",
+  "replace": "↓ 跳到最新消息"
+ },
+ {
+  "file": "dist/modes/interactive/components/trust-selector.js",
+  "find": "(inherited from",
+  "replace": "（继承自"
+ },
+ {
+  "file": "dist/modes/interactive/components/trust-selector.js",
+  "find": "Current session:",
+  "replace": "当前会话："
+ },
+ {
+  "file": "dist/modes/interactive/components/trust-selector.js",
+  "find": "Saved decision:",
+  "replace": "已保存的决定："
+ },
+ {
+  "file": "dist/modes/interactive/external-editor.js",
+  "find": "Launching external editor:",
+  "replace": "正在启动外部编辑器："
+ },
+ {
+  "file": "dist/modes/interactive/external-editor.js",
+  "find": "\\nPi will resume when the editor exits.\\n",
+  "replace": "\\n编辑器退出后 Pi 会继续。\\n"
+ },
+ {
+  "file": "dist/modes/interactive/external-editor.js",
+  "find": "Failed to launch external editor:",
+  "replace": "启动外部编辑器失败："
+ },
+ {
+  "file": "dist/modes/interactive/external-editor.js",
+  "find": "External editor exited with",
+  "replace": "外部编辑器退出，返回码"
+ },
+ {
+  "file": "dist/modes/interactive/external-editor.js",
+  "find": "; prompt unchanged",
+  "replace": "；输入内容未改动"
+ },
+ {
+  "file": "dist/modes/interactive/external-editor.js",
+  "find": "External editor failed:",
+  "replace": "外部编辑器失败："
+ },
+ {
+  "file": "dist/modes/interactive/session-share.js",
+  "find": "Share URL:",
+  "replace": "分享链接："
+ },
+ {
+  "file": "dist/modes/interactive/session-share.js",
+  "find": "Failed to create gist:",
+  "replace": "创建 gist 失败："
+ },
+ {
+  "file": "dist/modes/interactive/session-share.js",
+  "find": "Failed to upload Radius artifact:",
+  "replace": "上传 Radius 产物失败："
+ },
+ {
+  "file": "dist/modes/interactive/session-share.js",
+  "find": "\\nGist:",
+  "replace": "\\nGist："
+ },
+ {
+  "file": "dist/modes/interactive/theme/theme-controller.js",
+  "find": "Failed to load theme ",
+  "replace": "加载主题失败："
+ },
+ {
+  "file": "dist/modes/interactive/theme/theme-controller.js",
+  "find": "\\nFell back to the system theme.",
+  "replace": "\\n已回退到系统主题。"
+ },
+ {
+  "file": "dist/main.js",
+  "find": "Exported to:",
+  "replace": "已导出到："
+ },
+ {
+  "file": "dist/main.js",
+  "find": "Session found in different project:",
+  "replace": "会话在另一个项目下："
+ },
+ {
+  "file": "dist/main.js",
+  "find": "Session already exists with id '",
+  "replace": "该 id 的会话已存在：'"
+ },
+ {
+  "file": "dist/modes/interactive/components/config-selector.js",
+  "find": "User (",
+  "replace": "用户（"
+ },
+ {
+  "file": "dist/modes/interactive/components/config-selector.js",
+  "find": "Project (",
+  "replace": "项目（"
+ },
+ {
+  "file": "dist/modes/interactive/components/config-selector.js",
+  "find": "/settings.json · inherited global resources are dimmed",
+  "replace": "/settings.json · 继承的全局资源会变暗显示"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": " twice",
+  "replace": " 两次"
+ }
+]
