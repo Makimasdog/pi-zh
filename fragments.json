@@ -466,6 +466,11 @@
  },
  {
   "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "}. Use ${theme.bold(\"/changelog\")} to view full changelog.",
+  "replace": "}。用 ${theme.bold(\"/changelog\")} 查看完整更新日志。"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
   "find": "Extension command '/",
   "replace": "扩展命令 '/"
  },
