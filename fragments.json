@@ -788,5 +788,20 @@
   "file": "dist/modes/interactive/interactive-mode.js",
   "find": " twice",
   "replace": " 两次"
+ },
+ {
+  "file": "dist/modes/interactive/interactive-mode.js",
+  "find": "Radius login failed: ",
+  "replace": "Radius 登录失败："
+ },
+ {
+  "file": "dist/package-manager-cli.js",
+  "find": "`Kept ${shebang} in ${launcherPath}`",
+  "replace": "`已在 ${launcherPath} 中保留 ${shebang}`"
+ },
+ {
+  "file": "dist/package-manager-cli.js",
+  "find": "`Warning: could not restore ${shebang} in ${launcherPath ?? `the ${packageName} launcher`}: ${message}`",
+  "replace": "`警告：无法在 ${launcherPath ?? `${packageName} 的启动器`} 中恢复 ${shebang}：${message}`"
  }
 ]

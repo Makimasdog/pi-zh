@@ -27,6 +27,7 @@ const EXCLUDES = [
 	"dist/modes/interactive/theme/theme-schema.js",
 	"dist/modes/interactive/components/armin.js",
 	"dist/modes/interactive/components/easter-egg-3d.js",
+	"dist/modes/interactive/components/easter-egg-radius.js",
 	"node_modules/@earendil-works/pi-tui/dist/latex.js",
 	"node_modules/@earendil-works/pi-tui/dist/terminal-image.js",
 	"node_modules/@earendil-works/pi-tui/dist/tui-main-screen.js",
