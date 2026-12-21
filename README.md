@@ -1,8 +1,54 @@
-# pi 汉化包（pi 1.10.0）
+# pi 汉化包
 
-对 `@earendil-works/pi-coding-agent`（命令 `pi`）的交互界面做简体中文汉化。官方包本体不动，汉化产物在仓库内的 `package/` 里生成。
+## 运行时版（Node 24，已验证官方 PI 1.10.0）
 
-## 用法
+在仓库根目录执行以下命令。已有依赖时可以跳过第一行。
+
+```powershell
+npm ci --ignore-scripts
+node .\runtime\cli.mjs --help
+node .\runtime\cli.mjs --offline
+node .\runtime\cli.mjs
+```
+
+在其他项目中可用 `node "<本仓库绝对路径>\runtime\cli.mjs" --continue`。启动器按 `%APPDATA%\npm\node_modules` 和 Node 安装位置查找全局官方 `@earendil-works/pi-coding-agent`。自定义 npm 前缀可先执行 `$env:PI_ZH_PACKAGE = Join-Path (npm root -g) '@earendil-works/pi-coding-agent'`。只支持提供独立 `dist/cli.js` 和各 UI 模块的可信 npm 安装。
+
+启动器先注册 Node `registerHooks`，再动态加载官方入口。它只在内存里处理指定的 PI 与 pi-tui 模块，沿用 `dict/`、`scoped/` 和两份片段表。无需运行 `install.ps1`，也无需把扩展装到 PI 配置目录。正常启动仍由官方 PI 管理登录和会话。原有 `pi` 和 `pi-zh.cmd` 保持原样。
+
+### 在交互界面输入 `/zh`
+
+| 命令 | 效果 |
+| --- | --- |
+| `/zh` 或 `/zh status` | 显示上游版本、开关、翻译模型、本轮重扫文件数、失败数、缓存及待译数量 |
+| `/zh scan` | 强制重新扫描本次启动定位到的文件，纯本地操作 |
+| `/zh off`、`/zh on` | 停用或恢复汉化，重启后全部生效。关闭期间也停用翻译 |
+| `/zh model` | 从 PI 已配置模型中选择翻译模型 |
+| `/zh model provider/id`、`/zh model current` | 指定模型或跟随当前会话模型，不改变聊天模型 |
+| `/zh auto on`、`/zh auto off` | 保存自动翻译授权或关闭后续请求。默认关闭 |
+| `/zh translate` | 授权后立即翻译一批，重启后已加载模块使用新译文 |
+
+**费用与隐私**　`/zh auto on` 后，下次交互启动有待译项时会调用一次 PI 模型，可能计费。每批最多 16 条，剩余条目可再次执行 `/zh translate`。`--offline` 或 `PI_OFFLINE=1` 禁止此扩展请求模型。启动器通过显式 `-e` 加载 `/zh`，因此 `--no-extensions` 仍保留它。需要完全绕开运行时可直接启动官方 `pi`。
+
+翻译通过 `ctx.modelRegistry.complete` 构造独立请求，只传翻译指令与官方静态 UI 候选文本。模板表达式替换为 `{0}`、`{1}` 等编号，不传表达式、代码文件、会话、工具或运行时数据。响应须为等长 JSON 数组，逐条校验中文、长度、控制符、模板特殊字符与占位符顺序。无模型、离线、异常响应或模块解析失败时保留可用的本地译文或原文。
+
+**升级与缓存**　升级官方 PI 后重启。每次启动读取版本与文件摘要，只重新提取内容变动的文件，词典或提取规则变化时重建索引。模块载入仍会解析实际源码。默认目录 `~/.pi-zh` 可通过 `PI_ZH_HOME` 改到其他私有目录。`settings.json` 保存开关及模型，`index.json` 保存扫描索引，`translations.json` 按英文原文复用译文。关闭进程后可移走单个文件重建。切换模型不会重译已有缓存。
+
+自动提取仅覆盖标签、描述、标题、输入提示和特定显示调用中的短英文句子。比较值、命令及选项标识等不作为模型翻译目标。上游布局或帮助模板变化时可能保留英文，模型译文也可能需要人工修订。
+
+### 验证新入口
+
+```powershell
+npm test                       # 模拟模型与增量缓存
+node tools/check-help.mjs      # 8 组官方帮助
+npm install --prefix pty-test  # 首次安装终端测试依赖
+node pty-test/check.mjs        # 真实终端与 /zh status
+```
+
+帮助与终端测试使用临时 PI 目录和离线模式，PTY 使用无效测试密钥展示模型选择器。可设置 `NODE_PATH` 复用已有 `pty-test/node_modules`。
+
+## 旧版快照用法（pi 1.10.0）
+
+旧版把汉化产物生成到仓库内的 `package/`。以下安装、部署和快照维护步骤仅供旧版使用。
 
 ```powershell
 git clone https://github.com/Makimasdog/pi-zh.git
@@ -81,7 +127,7 @@ bundle 里唯一的真实差别是 `enableCompileCache()`（启动加速）；�
 1. **比较串拦截**：`apply-zh.mjs` 先扫描目标文件，凡是出现在 `=== "x"` / `!== "x"` / `case "x"` 里的文案，全局词典直接拒绝；`scoped` 条目只在该文件不参与比较时才放行。被拒绝的条目会写进 `patch-report.json` 的 `rejectedRisky`。
 2. **键位置跳过**：字面量后面紧跟 `:` 的当作对象键，不改。
 3. **语法校验**：改过的每个文件都用 `node --check` 复检，报错就整体失败（曾因片段 `Model:` 命中 `currentModel:` 把对象键改坏，就是这一步抓出来的）。
-4. **PTY 验收**：`pty-test/check.mjs` 起真终端，跑首页 / `/settings` / `/hotkeys` / `/model` / `/` 补全 / `/name`，11 条中文断言 + 5 条英文残留断言。
+4. **PTY 验收**：`pty-test/check.mjs` 起真终端，跑首页 / `/settings` / `/hotkeys` / `/model` / `/` 补全 / `/name`，以及 `/zh status`，共 12 条中文断言和 5 条英文残留断言。当前 PTY 和帮助脚本均验证运行时入口。
 
 ## 复现与自己改词条
 

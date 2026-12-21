@@ -1,7 +1,7 @@
 // 校验各命令 --help 已汉化：中文必须出现，关键英文不得残留。
 import { execFileSync } from "node:child_process";
 
-const CLI = "package/dist/cli.js";
+import { cli as CLI, cwd, env } from "./runtime-fixture.mjs";
 const CASES = [
 	{ name: "main", args: ["--help"], must: ["用法：", "命令：", "选项：", "内置工具名：", "环境变量："], mustNot: ["Usage:", "Commands:", "Options:", "Environment Variables:"] },
 	{ name: "auth", args: ["auth", "--help"], must: ["用法：", "命令：", "其他选项："], mustNot: ["Usage:", "Other options:"] },
@@ -17,8 +17,9 @@ let failed = 0;
 for (const c of CASES) {
 	let out = "";
 	try {
-		out = execFileSync(process.execPath, [CLI, ...c.args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+		out = execFileSync(process.execPath, [CLI, ...c.args], { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 	} catch (e) {
+		failed++;
 		out = String(e.stdout ?? "") + String(e.stderr ?? "");
 	}
 	const missing = c.must.filter(w => !out.includes(w));

@@ -1,18 +1,15 @@
 // 在真实 ConPTY 里跑汉化后的 pi，逐个界面截图并断言中文出现、关键英文消失。
-import * as pty from "@lydell/node-pty";
-import { writeFileSync, mkdirSync } from "node:fs";
-
-const cli = "E:/Projects/wyy/pi-zh/package/dist/cli.js";
-const cwd = "C:/Users/1/AppData/Local/Temp/opencode/pi-zh/run";
-mkdirSync(cwd, { recursive: true });
+import { createRequire } from "node:module";
+import { cli, cwd, env } from "../tools/runtime-fixture.mjs";
+const pty = createRequire(import.meta.url)("@lydell/node-pty");
 
 const chunks = [];
-const child = pty.spawn(process.execPath, [cli, "--no-extensions", "--no-skills"], {
+const child = pty.spawn(process.execPath, [cli, "--no-extensions", "--no-skills", "--no-session", "--offline"], {
 	name: "xterm-256color",
 	cols: 120,
 	rows: 55,
 	cwd,
-	env: { ...process.env, TERM: "xterm-256color", NO_COLOR: "1" },
+	env: { ...env, TERM: "xterm-256color", OPENAI_API_KEY: "invalid-pty-test-only" },
 });
 child.onData(d => chunks.push(d));
 
@@ -39,13 +36,14 @@ const run = async (label, keys, wait = 6000) => {
 	await clearEditor();
 };
 
-await sleep(14000);
+await sleep(8000);
 shots.home = since(0);
 
-await run("settings", "/settings\r", 7000);
-await run("hotkeys", "/hotkeys\r", 5000);
-await run("model", "/model\r", 6000);
-await run("name", "/name 测试会话\r", 3000);
+await run("zh", "/zh status\r", 2000);
+await run("settings", "/settings\r", 2500);
+await run("hotkeys", "/hotkeys\r", 2000);
+await run("model", "/model\r", 3000);
+await run("name", "/name 测试会话\r", 2000);
 
 // 斜杠命令自动补全放最后（会往输入框留字）
 const m = mark();
@@ -59,10 +57,11 @@ child.write("\x03\x03");
 await sleep(2000);
 child.kill();
 
-for (const [name, text] of Object.entries(shots)) writeFileSync(`cap-${name}.txt`, text);
+if (process.env.PI_ZH_DEBUG) for (const [name, text] of Object.entries(shots)) console.log(name, text.slice(-1200));
 
 const all = Object.values(shots).join("\n");
 const checks = [
+	["原生扩展", "中文运行时 PI"],
 	["首页提示", "查看完整启动帮助"],
 	["首页 onboarding", "Pi 能介绍自己的功能"],
 	["设置项标签", "自动压缩"],
@@ -82,6 +81,7 @@ for (const [label, word] of checks) {
 	if (!ok) fail++;
 	console.log(`${ok ? "PASS" : "FAIL"}  ${label}: ${word}`);
 }
+for (const word of leftovers) if (all.includes(word)) fail++;
 for (const word of leftovers) console.log(`${all.includes(word) ? "STILL-EN" : "GONE    "}  ${word}`);
 console.log(`\n${fail === 0 ? "ALL PASS" : `${fail} FAILED`}`);
 process.exit(fail === 0 ? 0 : 1);

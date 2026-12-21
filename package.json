@@ -4,7 +4,10 @@
   "private": true,
   "description": "pi（@earendil-works/pi-coding-agent）TUI 简体中文汉化包",
   "type": "module",
+  "dependencies": { "acorn": "8.15.0" },
   "scripts": {
+    "start": "node runtime/cli.mjs",
+    "test": "node --test runtime/runtime.test.mjs",
     "snapshot": "node tools/snapshot.mjs",
     "extract": "node tools/extract.mjs",
     "apply": "node tools/apply-zh.mjs",

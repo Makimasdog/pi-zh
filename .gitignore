@@ -1,6 +1,6 @@
 package/
 orig/
-pty-test/node_modules/
+node_modules/
 ui-strings.json
 ui-preview.txt
 patch-report.json
