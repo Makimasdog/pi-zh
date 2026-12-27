@@ -205,5 +205,7 @@
   "Failed to resolve credential": "解析凭据失败",
   "Fork this session into current directory?": "把该会话派生到当前目录？",
   "No session selected": "未选择会话",
-  "Download from: https://github.com/earendil-works/pi/releases/latest": "下载地址：https://github.com/earendil-works/pi/releases/latest"
+  "Download from: https://github.com/earendil-works/pi/releases/latest": "下载地址：https://github.com/earendil-works/pi/releases/latest",
+  "({0} to cancel)": "（{0} 取消）",
+  "Context overflow detected, ": "检测到上下文溢出，"
 }

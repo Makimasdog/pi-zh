@@ -1,4 +1,6 @@
 @echo off
 setlocal
-rem pi-zh launcher: runs the localized unbundled build, passes all args through.
-node "%~dp0package\dist\cli.js" %*
+rem pi-zh launcher: runs the localized runtime against the installed PI, passes all args through.
+rem Shares dict/ + ~/.pi-zh cache with the native ~/.pi/agent/extensions/pi-zh extension.
+node "%~dp0runtime\cli.mjs" %*
+exit /b %errorlevel%

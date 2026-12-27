@@ -33,6 +33,10 @@ function display(node, parent) {
 	if (parent.type === 'Property' && parent.value === node && !parent.computed)
 		return ['label', 'description', 'placeholder', 'title', 'message', 'empty', 'details',
 			'cancelTitle', 'initialMessage'].includes(parent.key.name);
+	// `const cancelHint = `(${keyText("app.interrupt")} to cancel)`` — hints built into a
+	// variable are still shown to the user, they just aren't passed to a call directly.
+	if (parent.type === 'VariableDeclarator' && parent.init === node)
+		return /(label|hint|text|caption|message|title|status|tip|prompt)$/i.test(parent.id.name);
 	if (!['CallExpression', 'NewExpression'].includes(parent.type)) return false;
 	const fn = parent.callee;
 	const name = fn.type === 'Identifier' ? fn.name : !fn.computed ? fn.property?.name : '';
@@ -48,6 +52,9 @@ function protectedValue(node, p) {
 			'extensions', 'skills', 'prompts', 'themes', 'off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max',
 			'ask', 'always', 'never', 'currentValue'].includes(p.key.name);
 	}
+	// A string assigned to a display-named variable is still user-facing copy
+	// (`const cancelHint = ...`); anything else stays protected.
+	if (p.type === 'VariableDeclarator' && display(node, p)) return false;
 	if (p.type === 'VariableDeclarator') return !/(label|hintText|_WARNING|_QUESTION|^HELP|^hotkeys|^keysHint$)$/i.test(p.id.name);
 	return /^(Import|Export|Switch|Binary|Directive|ExpressionStatement|Member)/.test(p.type) || p.key === node || p.property === node
 		|| (p.type === 'CallExpression' && ['includes', 'indexOf', 'startsWith', 'endsWith', 'get', 'set', 'has', 'registerCommand', 'registerFlag', 'on', 'emit', 'require'].includes(p.callee.property?.name ?? p.callee.name));

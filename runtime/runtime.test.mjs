@@ -94,9 +94,12 @@ test('模拟 PI 扩展、首次授权、模型切换、升级增量、缓存命�
 	writeFileSync(join(dir, 'translations.json'), '{broken');
 	ctx.modelRegistry.complete = async () => { throw Error('secret'); };
 	app = start();
+	const notified = Promise.withResolvers();
+	ctx.ui.notify = text => { notices.push(text); notified.resolve(); };
 	await app.startup();
-	await new Promise(resolve => setImmediate(resolve));
+	await notified.promise;
 	assert.match(notices.at(-1), /翻译失败/);
+	assert.doesNotMatch(notices.at(-1), /secret/);
 	assert.equal(app.load(), readFileSync(main, 'utf8'));
 	await app.command('auto off');
 	assert.equal(start().state.settings.auto, false);

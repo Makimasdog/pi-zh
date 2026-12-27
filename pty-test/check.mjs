@@ -36,7 +36,9 @@ const run = async (label, keys, wait = 6000) => {
 	await clearEditor();
 };
 
-await sleep(8000);
+await sleep(18000);
+// Cold starts can take longer when other checks run concurrently.
+for (let i = 0; i < 80 && !since(0).includes("Pi 能介绍自己的功能"); i++) await sleep(250);
 shots.home = since(0);
 
 await run("zh", "/zh status\r", 2000);
@@ -61,23 +63,23 @@ if (process.env.PI_ZH_DEBUG) for (const [name, text] of Object.entries(shots)) c
 
 const all = Object.values(shots).join("\n");
 const checks = [
-	["原生扩展", "中文运行时 PI"],
+	["运行时扩展", "中文模式｜pi-zh 运行时", shots.zh],
 	["首页提示", "查看完整启动帮助"],
 	["首页 onboarding", "Pi 能介绍自己的功能"],
 	["设置项标签", "自动压缩"],
 	["设置项描述", "上下文过大时自动压缩"],
 	["设置搜索提示", "输入搜索"],
 	["斜杠命令描述", "打开设置菜单"],
-	["快捷键表项", "循环切换模型"],
+	["快捷键表项", "循环切换模型", shots.hotkeys],
 	["模型选择器", "模型名称："],
 	["模型选择器提示", "设为默认"],
 	["斜杠补全项", "浏览会话树"],
 	["会话命名", "会话名称已设置"],
 ];
-const leftovers = ["Auto-compact", "Type to search", "Open settings menu", "Send message", "Keyboard Shortcuts"];
+const leftovers = ["Auto-compact", "Type to search", "Open settings menu", "Send message", "Keyboard Shortcuts", "Cycle models"];
 let fail = 0;
-for (const [label, word] of checks) {
-	const ok = all.includes(word);
+for (const [label, word, output = all] of checks) {
+	const ok = output.includes(word);
 	if (!ok) fail++;
 	console.log(`${ok ? "PASS" : "FAIL"}  ${label}: ${word}`);
 }

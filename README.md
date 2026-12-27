@@ -1,5 +1,14 @@
 # pi 汉化包
 
+## 两种入口（官方 PI 1.12.0）
+
+先安装官方 PI 和 Node 24，在本仓库执行 `npm ci --ignore-scripts`。两种入口可以共存。
+
+- **官方 `pi` + 原生扩展**　执行 `node tools/deploy-extension.mjs`，重启 `pi` 后输入 `/zh status` 和 `/zh settings`。扩展从本地仓库加载管理面板和词典，请保留仓库与依赖。原生模式不改写已加载的官方界面。
+- **中文 CLI**　运行 `.\pi-zh.cmd`，启动时在内存里应用界面翻译。原生扩展检测到运行时后会跳过重复注册。`pi-zh-runtime.cmd` 仍可用。
+
+更新仓库后执行 `node tools/deploy-extension.mjs --refresh`，用 `--check` 检查，用 `--uninstall` 卸载原生扩展。两个入口共用 `~/.pi-zh` 下的设置和翻译缓存。`/zh reload` 重新读取本地数据，`/zh missing` 查看待译项，`/zh update` 在原生模式刷新本地部署，在运行时模式重建扫描索引。它不会从网络下载新版本。
+
 ## 运行时版（Node 24，已验证官方 PI 1.12.0）
 
 在仓库根目录执行以下命令。已有依赖时可以跳过第一行。
@@ -13,7 +22,7 @@ node .\runtime\cli.mjs
 
 在其他项目中可用 `node "<本仓库绝对路径>\runtime\cli.mjs" --continue`。启动器按 `%APPDATA%\npm\node_modules` 和 Node 安装位置查找全局官方 `@earendil-works/pi-coding-agent`。自定义 npm 前缀可先执行 `$env:PI_ZH_PACKAGE = Join-Path (npm root -g) '@earendil-works/pi-coding-agent'`。只支持提供独立 `dist/cli.js` 和各 UI 模块的可信 npm 安装。
 
-启动器先注册 Node `registerHooks`，再动态加载官方入口。它只在内存里处理指定的 PI 与 pi-tui 模块，沿用 `dict/`、`scoped/` 和两份片段表。无需运行 `install.ps1`，也无需把扩展装到 PI 配置目录。正常启动仍由官方 PI 管理登录和会话。原有 `pi` 和 `pi-zh.cmd` 保持原样。
+启动器先注册 Node `registerHooks`，再动态加载官方入口。它只在内存里处理指定的 PI 与 pi-tui 模块，沿用 `dict/`、`scoped/` 和两份片段表。无需运行 `install.ps1`，也无需把扩展装到 PI 配置目录。正常启动仍由官方 PI 管理登录和会话。官方 `pi` 命令保持原样，`pi-zh.cmd` 现在启动运行时版。
 
 ### 在交互界面输入 `/zh`
 
