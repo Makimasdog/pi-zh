@@ -1,0 +1,65 @@
+{
+  "dist/extensions/mcp/index.js": {
+    "MCP server": "MCP 服务器",
+    "Enable": "启用",
+    "Disable": "禁用",
+    "Reconnect": "重新连接",
+    "Tools": "工具",
+    "Exposure": "暴露范围"
+  },
+  "dist/extensions/llama/index.js": {
+    " is": "已",
+    "s are": "已"
+  },
+  "dist/modes/interactive/components/settings-selector.js": {
+    "  automatic": "  自动"
+  },
+  "dist/modes/interactive/components/session-selector.js": {
+    "Resume Session (Current Folder)": "恢复会话（当前文件夹）",
+    "Resume Session (All)": "恢复会话（全部）",
+    "Threaded": "按线程",
+    "Recent": "最近",
+    "Fuzzy": "模糊",
+    "Sort: ": "排序：",
+    "Name: ": "名称：",
+    "All": "全部",
+    "Named": "已命名",
+    "○ Current Folder | ": "○ 当前文件夹 | ",
+    "◉ Current Folder": "◉ 当前文件夹",
+    " | ○ All": " | ○ 全部",
+    "◉ All": "◉ 全部",
+    "Delete session? {0} · {1}": "删除会话？{0} · {1}",
+    "re:<pattern> regex · \"phrase\" exact": "re:<pattern> 正则 · \"phrase\" 精确匹配",
+    "scope": "范围",
+    "sort": "排序",
+    "named": "命名",
+    "delete": "删除",
+    "rename": "重命名",
+    "path {0}": "路径 {0}",
+    "Cannot delete the currently active session": "无法删除当前活动会话"
+  },
+  "dist/modes/interactive/components/login-dialog.js": {
+    "Cmd+click to open": "Cmd+单击打开",
+    "Ctrl+click to open": "Ctrl+单击打开",
+    "Enter code: {0}": "输入代码：{0}",
+    "to open browser and copy code": "打开浏览器并复制代码",
+    "to open browser": "打开浏览器",
+    "to copy code": "复制代码",
+    "Copying code...": "正在复制代码…",
+    "Browser open requested": "已请求打开浏览器",
+    "Code copied to clipboard": "代码已复制到剪贴板",
+    "Copy code manually": "请手动复制代码",
+    "to cancel": "取消",
+    "to cancel,": "取消，",
+    "to submit": "提交",
+    "to close": "关闭",
+    "e.g., {0}": "例如：{0}"
+  },
+  "dist/cli/auth-login.js": {
+    "Updated": "已更新",
+    "Added": "已添加"
+  },
+  "dist/cli/auth-logout.js": {
+    "none": "无"
+  }
+}

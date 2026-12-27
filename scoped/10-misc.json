@@ -1,0 +1,47 @@
+{
+  "dist/modes/interactive/interactive-mode.js": {
+    "To resume this session:": "要继续此会话：",
+    "New version {0} is available. Run ": "新版本 {0} 可用。运行 ",
+    "Update Available": "有可用更新",
+    "Package Updates Available": "有可用软件包更新",
+    "Log in to {0}": "登录 {0}",
+    "Session Info": "会话信息",
+    "Cache Warming": "缓存预热",
+    "Cache miss penalty:": "缓存未命中代价：",
+    "Refresh cost:": "刷新代价：",
+    "Cache Re-billed:": "缓存重复计费："
+  },
+  "dist/modes/interactive/components/branch-summary-message.js": {
+    "Branch summary (": "分支摘要（"
+  },
+  "dist/modes/interactive/components/compacted-history-notice.js": {
+    "Messages before this point ({0} tokens) were compacted into the summary below. ": "此前的消息（{0} tokens）已压缩为下方摘要。 "
+  },
+  "dist/modes/interactive/components/compaction-summary-message.js": {
+    "Compacted from {0} tokens (": "由 {0} tokens 压缩（"
+  },
+  "dist/modes/interactive/components/tree-selector.js": {
+    "Type to search:": "输入以搜索：",
+    "Label (empty to remove):": "标签（留空则移除）："
+  },
+  "dist/cli/args.js": {
+    "Unknown option: {0}": "未知选项：{0}",
+    "Extension CLI Flags:": "扩展 CLI 参数："
+  },
+  "dist/package-manager-cli.js": {
+    "Location of {0} executable: {1}": "{0} 可执行文件位置：{1}",
+    "If this keeps failing, run this command yourself: {0}": "如果持续失败，请自行运行此命令：{0}",
+    "Updating {0} with {1}...": "正在更新 {0}（使用 {1}）…",
+    "No packages installed.": "未安装任何软件包。",
+    "User packages:": "用户软件包：",
+    "Project packages:": "项目软件包：",
+    "Extensions are skipped. Run {0} update --extensions to update extensions.": "已跳过扩展。运行 {0} update --extensions 更新扩展。",
+    "Updating managed {0} installation...": "正在更新受管理的 {0} 安装…",
+    "Detected install method: {0}. Update {1} manually.": "检测到安装方式：{0}。请手动更新 {1}。"
+  },
+  "dist/extensions/mcp/resources.js": {
+    "MCP server": "MCP 服务器",
+    "RFC 6570 URI template": "RFC 6570 URI 模板",
+    "Read a specific resource from an MCP server given the server name and resource URI.": "根据服务器名称和资源 URI，从 MCP 服务器读取指定资源。"
+  }
+}

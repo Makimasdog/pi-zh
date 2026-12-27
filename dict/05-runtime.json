@@ -1,0 +1,17 @@
+{
+  "Migrated credentials to auth.json: {0}": "凭据已迁移到 auth.json：{0}",
+  "Shortcut handler error: {0}": "快捷键处理出错：{0}",
+  "Retry failed after {0} attempts: {1}": "重试 {0} 次后仍失败：{1}",
+  "Switched to {0}{1}": "已切换至 {0}{1}",
+  "Forked into new session {0} in {1}": "已创建分支会话 {0}，位置为 {1}",
+  "Could not update {0}: {1}": "无法更新 {0}：{1}",
+  "Copied last agent message to clipboard": "已将智能体的上一条消息复制到剪贴板",
+  "Failed to export session: {0}": "导出会话失败：{0}",
+  "Show link URLs": "显示链接地址",
+  "Print link targets after link text, also when the terminal makes links clickable": "在链接文字后显示目标地址，即使终端支持点击链接也会显示",
+  "Override the default thinking level for specific models. {0} cycles in-session.": "为指定模型单独设置默认思考等级。会话中按 {0} 循环切换。",
+  "Revert to global default ({0})": "恢复全局默认值（{0}）",
+  "Show images inline in terminal": "在终端内直接显示图片",
+  "Show text placeholder instead": "改用文字占位符",
+  "Quit {0}": "退出 {0}"
+}

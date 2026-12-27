@@ -5,7 +5,9 @@ import { candidate, hash, inspect, revision, valid } from './catalog.mjs';
 
 const tui = 'node_modules/@earendil-works/pi-tui/dist';
 const roots = ['dist/modes/interactive', 'dist/cli', 'dist/main.js', 'dist/config.js', 'dist/package-manager-cli.js',
-	'dist/extensions/mcp/cli.js', 'dist/core/slash-commands.js', 'dist/core/keybindings.js',
+	'dist/extensions/mcp', 'dist/extensions/llama', 'dist/core/slash-commands.js', 'dist/core/keybindings.js',
+	'dist/core/bug-report.js', 'dist/core/bug-report-upload.js', 'dist/core/auth-guidance.js',
+	'dist/core/session-manager.js', 'dist/core/settings-diagnostics.js',
 	...['components', 'keybindings.js', 'alt-screen-search.js', 'tui-alt-screen.js', 'autocomplete.js'].map(f => `${tui}/${f}`)];
 
 function targets(root) {
@@ -17,7 +19,7 @@ function targets(root) {
 			.filter(d => d.isFile() && d.name.endsWith('.js')).map(d => join(d.parentPath, d.name));
 		for (const p of paths) {
 			const file = relative(root, p).split(sep).join('/');
-			if (!/\/(bug-report|theme-tokens|theme-schema|armin|easter-egg-3d|easter-egg-radius|editor)\.js$/.test(file)) files.set(pathToFileURL(p).href, file);
+			if (!/\/(theme-tokens|theme-schema|armin|easter-egg-3d|easter-egg-radius|editor)\.js$/.test(file)) files.set(pathToFileURL(p).href, file);
 		}
 	}
 	return files;

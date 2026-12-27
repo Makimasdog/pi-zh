@@ -18,18 +18,28 @@ export function candidate(text) {
 		&& /^[a-zA-Z0-9 .,!?():…-]+$/.test(text.replace(/\{\d+\}/g, 'X'));
 }
 
+const slots = s => (s.match(/\{\d+\}|[{}]/g) ?? []).join(',');
+export function validKnown(text, zh, { template = false } = {}) {
+	return typeof zh === 'string' && zh.length <= 1200 && /\p{Script=Han}/u.test(zh)
+		&& !/[\p{Cf}\p{Zl}\p{Zp}]/u.test(zh) && !/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u.test(zh)
+		&& (!template || !/[`$\\]/u.test(zh)) && slots(text) === slots(zh);
+}
+
 export function valid(text, zh) {
-	const slots = s => (s.match(/\{\d+\}|[{}]/g) ?? []).join(',');
-	return candidate(text) && typeof zh === 'string' && zh.length <= 300 && /\p{Script=Han}/u.test(zh)
-		&& !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}`$\\<>]/u.test(zh) && slots(text) === slots(zh);
+	return candidate(text) && validKnown(text, zh, { template: true }) && !/[\p{Cc}<>]/u.test(zh) && zh.length <= 300;
 }
 
 function display(node, parent) {
 	if (parent.type === 'Property' && parent.value === node && !parent.computed)
-		return ['label', 'description', 'placeholder', 'title'].includes(parent.key.name);
-	if (!['CallExpression', 'NewExpression'].includes(parent.type) || parent.arguments[0] !== node) return false;
+		return ['label', 'description', 'placeholder', 'title', 'message', 'empty', 'details',
+			'cancelTitle', 'initialMessage'].includes(parent.key.name);
+	if (!['CallExpression', 'NewExpression'].includes(parent.type)) return false;
 	const fn = parent.callee;
-	return fn.type === 'Identifier' ? fn.name === 'Text' : !fn.computed && ['showStatus', 'showWarning', 'showError', 'notify'].includes(fn.property?.name);
+	const name = fn.type === 'Identifier' ? fn.name : !fn.computed ? fn.property?.name : '';
+	const arg = ['Text', 'TruncatedText', 'webLink', 'notify', 'showStatus', 'showWarning', 'showError', 'select',
+		'confirm', 'input', 'choose', 'error', 'log', 'dim', 'bold', 'write', 'question', 'questionTerminal'].includes(name) ? 0
+		: ['frame', 'showLoader', 'fg', 'keyHint', 'setDeviceCodeStatus'].includes(name) ? 1 : -1;
+	return arg >= 0 && parent.arguments[arg] === node;
 }
 
 function protectedValue(node, p) {
@@ -38,7 +48,7 @@ function protectedValue(node, p) {
 			'extensions', 'skills', 'prompts', 'themes', 'off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max',
 			'ask', 'always', 'never', 'currentValue'].includes(p.key.name);
 	}
-	if (p.type === 'VariableDeclarator') return !/(label|hintText|_WARNING|_QUESTION|^HELP|^hotkeys)$/i.test(p.id.name);
+	if (p.type === 'VariableDeclarator') return !/(label|hintText|_WARNING|_QUESTION|^HELP|^hotkeys|^keysHint$)$/i.test(p.id.name);
 	return /^(Import|Export|Switch|Binary|Directive|ExpressionStatement|Member)/.test(p.type) || p.key === node || p.property === node
 		|| (p.type === 'CallExpression' && ['includes', 'indexOf', 'startsWith', 'endsWith', 'get', 'set', 'has', 'registerCommand', 'registerFlag', 'on', 'emit', 'require'].includes(p.callee.property?.name ?? p.callee.name));
 }
@@ -70,10 +80,10 @@ export function inspect(file, source, translations = {}) {
 		// Reviewed, file-scoped patches only. Never apply model output as a fragment.
 		for (const { find, replace } of rules) replacement = replacement.replaceAll(find, () => replace);
 		const known = local.get(value) ?? dict.get(value);
-		if (replacement === raw && known && !n.expressions?.length) replacement = JSON.stringify(known);
-		if (replacement === raw && display(n, parent) && candidate(value) && !n.quasis?.some(q => /[{}]/.test(q.value.cooked))) {
-			const zh = translations[value];
-			if (!valid(value, zh)) pending.add(value);
+		if (replacement === raw && known && !n.expressions?.length && validKnown(value, known)) replacement = JSON.stringify(known);
+		if (replacement === raw && display(n, parent) && (known || candidate(value)) && !n.quasis?.some(q => /[{}]/.test(q.value.cooked))) {
+			const zh = known ?? translations[value];
+			if (!(known ? validKnown(value, zh, { template: !!n.expressions?.length }) : valid(value, zh))) pending.add(value);
 			else if (!n.expressions?.length) replacement = JSON.stringify(zh);
 			else replacement = '`' + zh.replace(/\{(\d+)\}/g, (_, i) => '${' + source.slice(n.quasis[i].end + 2, n.quasis[+i + 1].start - 1) + '}') + '`';
 		}

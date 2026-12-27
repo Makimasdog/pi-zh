@@ -1,4 +1,6 @@
 [
+ {"file":"dist/modes/interactive/interactive-mode.js","find":"Restored ${restored} queued message${restored > 1 ? \"s\" : \"\"} to editor","replace":"已将 ${restored} 条排队消息恢复到编辑器"},
+ {"file":"dist/modes/interactive/interactive-mode.js","find":"Failed to send queued message${queuedMessages.length > 1 ? \"s\" : \"\"}: ","replace":"发送排队消息失败："},
  {
   "file": "dist/modes/interactive/interactive-mode.js",
   "find": "\" and loaded resources\" : \"\"}.",
@@ -803,5 +805,40 @@
   "file": "dist/package-manager-cli.js",
   "find": "`Warning: could not restore ${shebang} in ${launcherPath ?? `the ${packageName} launcher`}: ${message}`",
   "replace": "`警告：无法在 ${launcherPath ?? `${packageName} 的启动器`} 中恢复 ${shebang}：${message}`"
+ },
+ {
+  "file": "dist/modes/interactive/components/login-dialog.js",
+  "find": "Login to ${providerName}",
+  "replace": "登录 ${providerName}"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "Loading ${progressText}",
+  "replace": "正在加载 ${progressText}"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "Delete session? ",
+  "replace": "删除会话？"
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "No named sessions in current folder. Press ",
+  "replace": "当前文件夹中没有命名会话。按 "
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": " to show all, or ",
+  "replace": " 显示全部，或按 "
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": "No sessions in current folder. Press ",
+  "replace": "当前文件夹中没有会话。按 "
+ },
+ {
+  "file": "dist/modes/interactive/components/session-selector.js",
+  "find": " to view all.",
+  "replace": " 查看全部。"
  }
 ]
